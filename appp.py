@@ -32,7 +32,26 @@ if menu == "Dashboard":
 
 elif menu == "Add Expense":
     st.header("➕ Add New Expense")
+    amount = st.number_input("Enter Amount", min_value=0.0)
+
+    category = st.selectbox(
+        "Select Category",
+        ["Food", "Travel", "Shopping", "Bills", "Other"]
+    )
+
+    description = st.text_input("Enter Description")
+
+    if st.button("Add Expense"):
+        if amount > 0 and description:
+            st.success("Expense Added Successfully!")
+        else:
+            st.error("Please enter valid details.")
+
 
 elif menu == "View Expenses":
     st.header("📋 All Expenses")
+
+
+
+
 
