@@ -1,6 +1,9 @@
 
 import streamlit as st
 
+if "expenses" not in st.session_state:
+    st.session_state.expenses = []
+
 # Page Configuration
 st.set_page_config(
     page_title="Personal Expense Tracker",
@@ -42,10 +45,20 @@ elif menu == "Add Expense":
     description = st.text_input("Enter Description")
 
     if st.button("Add Expense"):
-        if amount > 0 and description:
-            st.success("Expense Added Successfully!")
-        else:
-            st.error("Please enter valid details.")
+        if st.button("Add Expense"):
+    if amount > 0 and description:
+        new_expense = {
+            "amount": amount,
+            "category": category,
+            "description": description
+        }
+
+        st.session_state.expenses.append(new_expense)
+
+        st.success("Expense Added Successfully!")
+
+    else:
+        st.error("Please enter valid details.")
 
 
 elif menu == "View Expenses":
