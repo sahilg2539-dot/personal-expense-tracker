@@ -46,7 +46,7 @@ elif menu == "Add Expense":
 
     if st.button("Add Expense"):
         if amount > 0 and description:
-        new_expense = {
+            new_expense = {
             "amount": amount,
             "category": category,
             "description": description
