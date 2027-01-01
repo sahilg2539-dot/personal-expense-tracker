@@ -45,7 +45,6 @@ elif menu == "Add Expense":
     description = st.text_input("Enter Description")
 
     if st.button("Add Expense"):
-        if st.button("Add Expense"):
     if amount > 0 and description:
         new_expense = {
             "amount": amount,
